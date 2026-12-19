@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--b:#84afe5;--bb:#8fbaf0;--bl:#a3c4f1;--bm:#4f88d8;--bd:#2f66b8}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:720px;overflow:hidden;background:#0a0b0f;color:#f4f4f2;font:500 15px "Inter Tight",system-ui,sans-serif}
+.wrap{position:absolute;inset:0;padding:34px 44px;background:radial-gradient(900px 500px at 80% 0,rgba(132,175,229,.18),transparent),#0a0b0f}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.logo{font:600 20px Georgia,serif;letter-spacing:.01em}.logo i{color:var(--b)}
+.tag{font:11px monospace;text-transform:uppercase;letter-spacing:.2em;color:#9a9ca3}
+.card{background:#11141b;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px}
+.grid{display:grid;gap:18px}
+.big{font:500 54px Georgia,serif}
+.bar{height:12px;border-radius:8px;background:linear-gradient(90deg,var(--bd),var(--b))}
+.pill{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--b);color:#07080c;font-weight:600}
+.dim{color:#9a9ca3}.mono{font:11px monospace;text-transform:uppercase;letter-spacing:.2em;color:#9a9ca3}
+.row{display:flex;align-items:center;gap:14px}
+</style></head><body><div class="wrap" id="w"></div><script>
+const m=+new URLSearchParams(location.search).get('m')||0,W=document.getElementById('w'),D=8;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),seg=(t,a,b)=>ease((t-a)/(b-a));
+const titles=['Churn Studio','ChainCert','GrowthPath','GrowthPath · AI','Online Voting','Event Desk'];
+function head(){return `<div class="top"><div class="logo">${titles[m]}<i>.</i></div><div class="tag">live preview</div></div>`}
+const ring=(p,s=150)=>{const r=s/2-12,c=2*Math.PI*r;return `<svg width="${s}" height="${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#84afe5" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${s/2} ${s/2})"/></svg>`};
+function r0(t){const a=seg(t,.3,3),b=seg(t,3,5),h=[40,64,52,88,70,96,58,78,92,66,84,48];
+return head()+`<div class="grid" style="grid-template-columns:1.3fr 1fr"><div class="card"><div class="mono">Churn by tenure</div><div class="row" style="align-items:flex-end;height:250px;gap:12px;margin-top:20px">${h.map((v,i)=>`<div style="flex:1;border-radius:8px 8px 0 0;height:${v*2.4*Math.min(1,Math.max(0,a*14-i))}px;background:linear-gradient(#a3c4f1,#2f66b8)"></div>`).join('')}</div></div>
+<div class="card" style="text-align:center"><div class="mono">Churn-risk simulator</div><div style="margin:18px 0;position:relative;display:inline-block">${ring(.12+.7*b)}<div class="big" style="position:absolute;inset:0;display:grid;place-items:center;font-size:36px">${Math.round((.12+.7*b)*100)}%</div></div><div class="bar" style="width:${30+b*60}%;margin:8px auto"></div><div class="dim" style="margin-top:12px">${b>.6?'High risk · month-to-month':'Low risk · 2-year contract'}</div></div></div>
+<div class="row" style="margin-top:22px;gap:10px"><span class="pill">Random Forest</span><span class="pill" style="background:#f4f4f2">3 segments</span><span class="pill" style="background:#11141b;color:#a3c4f1;border:1px solid #2f66b8">10 features</span></div>`}
+function r1(t){const a=seg(t,.3,2),b=seg(t,2.2,4.2),c=seg(t,4.5,6);const hash='0x9f2c…b81e·a47d…03c5';
+return head()+`<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card" style="min-height:340px;opacity:${a};transform:translateY(${(1-a)*20}px)"><div class="mono">Certificate</div><div class="big" style="margin:18px 0 8px;font-size:40px">Certificate of <i style="color:#8fbaf0">Completion</i></div><div class="dim">Issued to a student · no personal data on-chain</div><div class="mono" style="margin-top:44px;color:#a3c4f1">SHA-256 · ${hash.slice(0,Math.floor(b*hash.length))}</div></div>
+<div class="card"><div class="mono">Ethereum ledger</div>${[0,1,2].map(i=>`<div class="row" style="margin-top:16px;padding:14px;border-radius:12px;background:#0a0b0f;opacity:${seg(t,2.6+i*.6,3.4+i*.6)}"><div style="width:10px;height:10px;border-radius:50%;background:var(--b)"></div><div class="mono" style="color:#f4f4f2">block ${1044+i}</div><div class="dim" style="margin-left:auto">${['issue','verify','revoke'][i]}</div></div>`).join('')}
+<div class="pill" style="margin-top:26px;opacity:${c};transform:scale(${.8+.2*c})">✓ Verified on-chain</div></div></div>`}
+function r2(t){const a=seg(t,.3,2),b=seg(t,2.2,6);const st=['Skills','Interests','Roadmap','Projects','Apply'];
+return head()+`<div class="grid" style="grid-template-columns:1fr 1.4fr"><div class="card" style="opacity:${a}"><div class="mono">Your profile</div>${['Backend','Databases','Problem solving'].map((s,i)=>`<div style="margin-top:22px"><div class="row"><span>${s}</span></div><div class="bar" style="margin-top:8px;width:${(50+i*18)*a}%"></div></div>`).join('')}</div>
+<div class="card"><div class="mono">Career path</div><div style="position:relative;margin-top:26px;padding-left:34px">${st.map((s,i)=>{const v=seg(b,i/5,i/5+.18);return `<div style="position:relative;padding:12px 0;opacity:${.25+.75*v}"><span style="position:absolute;left:-34px;top:14px;width:16px;height:16px;border-radius:50%;background:${v>.5?'var(--b)':'#2a2e38'}"></span><span style="font:500 24px Georgia,serif">${s}</span></div>`}).join('')}<div style="position:absolute;left:-27px;top:20px;width:2px;height:${b*100}%;background:var(--b);max-height:210px"></div></div></div></div>`}
+function r3(t){const msgs=[['me','I enjoy maths and building things'],['ai','Suggested paths'],];const a=seg(t,.4,1.8),b=seg(t,2.4,3.4),c=seg(t,3.8,6);
+const cards=['Backend Developer','ML Engineer','Data Analyst'];
+return head()+`<div class="card" style="max-width:760px;margin:0 auto"><div class="row" style="justify-content:flex-end;opacity:${a}"><div class="pill" style="border-radius:18px 18px 4px 18px">${msgs[0][1].slice(0,Math.floor(a*msgs[0][1].length))}</div></div><div class="mono" style="margin:24px 0 12px;opacity:${b}">Thinking · ranking careers…</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${cards.map((s,i)=>{const v=seg(c,i*.25,i*.25+.4);return `<div class="card" style="background:#0a0b0f;opacity:${v};transform:translateY(${(1-v)*24}px)"><div class="mono">match</div><div style="font:500 26px Georgia,serif;margin:10px 0">${s}</div><div class="bar" style="width:${[88,76,64][i]*v}%"></div></div>`}).join('')}</div></div>`}
+function r4(t){const a=seg(t,.3,1.5),sel=seg(t,3,3.6),ok=seg(t,4.6,5.6);const c=['Candidate A','Candidate B','Candidate C'];
+return head()+`<div class="grid" style="grid-template-columns:1.2fr 1fr"><div class="card"><div class="mono">Ballot · authenticated voter</div>${c.map((s,i)=>`<div class="row" style="margin-top:16px;padding:18px;border-radius:14px;background:#0a0b0f;border:1px solid ${i==1&&sel>.5?'#84afe5':'rgba(255,255,255,.06)'};opacity:${a}"><div style="width:20px;height:20px;border-radius:50%;border:2px solid #84afe5;background:${i==1&&sel>.5?'#84afe5':'transparent'}"></div><span style="font:500 22px Georgia,serif">${s}</span></div>`).join('')}<div class="pill" style="margin-top:22px;opacity:${.4+.6*sel}">Cast vote</div></div>
+<div class="card" style="display:grid;place-items:center;text-align:center"><div style="opacity:ok;opacity:${ok};transform:scale(${.7+.3*ok})"><div class="big" style="color:#8fbaf0">✓</div><div class="mono" style="margin-top:10px">Vote recorded in MySQL</div></div></div></div>`}
+function r5(t){const a=seg(t,.3,1.5),f=seg(t,3.2,4.4);const rows=['Aarav','Diya','Kabir','Meera','Rohan','Sana','Veer'];
+return head()+`<div class="card"><div class="row" style="margin-bottom:18px"><div class="mono">registrations</div><div class="pill" style="margin-left:auto;background:#11141b;color:#a3c4f1;border:1px solid #2f66b8">${f>.5?'WHERE event = "Hack Night"':'SELECT *'}</div></div>${rows.map((n,i)=>{const keep=i%2==0||f<.5;return `<div class="row" style="padding:13px 6px;border-top:1px solid rgba(255,255,255,.06);opacity:${a*(keep?1:1-f*.85)};transform:translateX(${keep?0:f*30}px)"><span class="mono" style="width:40px">0${i+1}</span><span style="font:500 22px Georgia,serif;width:180px">${n}</span><span class="dim">${['Hack Night','Tech Talk'][i%2]}</span><div class="bar" style="margin-left:auto;width:${80+i*20}px"></div></div>`}).join('')}</div>`}
+const R=[r0,r1,r2,r3,r4,r5];
+const t0=performance.now();let last=-1;
+(function f(){const t=((performance.now()-t0)/1000)%D;W.innerHTML=R[m](t);requestAnimationFrame(f)})();
+</script></body></html>
